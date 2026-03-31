@@ -1,5 +1,5 @@
 from fastapi import Request, APIRouter
-from schema.common import UpdatePassword
+from app.schema.common import UpdatePassword
 
 router = APIRouter()
 @router.put("/common",

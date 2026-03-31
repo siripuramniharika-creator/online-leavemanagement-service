@@ -1,5 +1,5 @@
 from fastapi import Request,APIRouter
-from schema.student import AddStudent,UpdateStudent
+from app.schema.student import AddStudent,UpdateStudent
 
 router= APIRouter()
 

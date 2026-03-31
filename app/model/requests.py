@@ -1,10 +1,10 @@
 from sqlalchemy import Integer, Column, String, ForeignKey
-from .base import Base
+from app.model.base import Base
 
 
 class LeaveRequests(Base):
-    __tablename__ = "requests"
-    id= Column(Integer, auto_increment=True, primary_key=True, nullable= False)
+    __tablename__ = "leave_requests"
+    id = Column(Integer, primary_key=True, autoincrement=True)
     staff_id = Column(String, ForeignKey("staff.staff_id", ondelete="CASCADE"), nullable= False)
     student_id = Column(String, ForeignKey("student.roll_no", ondelete="CASCADE"), nullable= False)
     from_date = Column(Integer)

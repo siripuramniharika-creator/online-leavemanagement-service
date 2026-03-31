@@ -1,5 +1,5 @@
 from fastapi import Request, APIRouter
-from schema.staff import AddStaff, UpdateStaff
+from app.schema.staff import AddStaff, UpdateStaff
 
 router = APIRouter()
 @router.post("/staff",

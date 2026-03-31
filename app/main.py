@@ -1,14 +1,21 @@
-from fastapi import FastAPI,Depends
-from api import get_routes
+from fastapi import FastAPI
+from app.db.session import engine
+from app.model.base import Base
 
-def init_app():
-    app = FastAPI(
-        title="FastAPI",
-        description="Basic FastAPI template",
-        version="1.0.0"
-    )
-    return app
+# import models
+from app.model import requests,role,staff,student,year
 
+#import api
+from app.api import admin,common,leave_history,staff,student,utils
 
-app = init_app()
-app.include_router(get_routes())
+app = FastAPI()
+
+# create tables
+Base.metadata.create_all(bind=engine)
+
+app.include_router(admin.router)
+app.include_router(common.router)
+app.include_router(leave_history.router)
+app.include_router(staff.router)
+app.include_router(student.router)
+app.include_router(utils.router)
