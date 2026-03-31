@@ -1,5 +1,6 @@
 from fastapi import APIRouter
 from . import common
+from .common import router
 
 router = APIRouter()
 
